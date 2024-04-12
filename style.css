@@ -1,0 +1,1033 @@
+@import url('https://fonts.googleapis.com/css2?family=Agbalumo&family=Poppins:ital,wght@0,200;0,400;0,700;1,200;1,400;1,700&display=swap');
+
+:root {
+    --white      : #FAFAFA;
+    --red        : #E72D3A;
+    --green      : #1CB246;
+    --grey       : #333;
+    --font-body  : 'Poppins';
+    --font-header: 'Agbalumo';
+}
+
+* {
+    margin : 0;
+    padding: 0;
+}
+
+body {
+    font      : 11pt var(--font-body);
+    color     : #333;
+    background: var(--red);
+}
+
+p {
+    max-width  : 750px;
+    margin     : 0 auto 10px;
+    padding    : 5px 0 10px;
+    line-height: 1.3em;
+    text-align : center;
+}
+
+a {
+    text-decoration: none;
+    color          : var(--red);
+}
+
+a:hover {
+    opacity: 0.5
+}
+
+a img {
+    outline: none;
+    border : none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-align    : center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size    : 3.2em;
+    margin-bottom: 10px;
+    font-family  : var(--font-header);
+}
+
+h2 {
+    font-size: 2em
+}
+
+h3 {
+    font-size: 1.2em
+}
+
+h3,
+h4,
+h5,
+h6 {
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+hgroup {
+    padding: 10px 0
+}
+
+hgroup h3 {
+    padding: 10px 0
+}
+
+.clear {
+    float: none;
+    clear: both;
+}
+
+.center {
+    text-align: center
+}
+
+.smallprint {
+    font-size : 0.85em;
+    font-style: italic;
+    list-style: none;
+}
+
+.red {
+    color: var(--red)
+}
+
+.green {
+    color: var(--green)
+}
+
+.button {
+    display      : inline-block;
+    padding      : 8px 20px 10px;
+    color        : var(--white);
+    border       : 2px solid var(--red);
+    background   : var(--red);
+    border-radius: 50px;
+}
+
+.button:hover {
+    opacity   : 1;
+    background: var(--white);
+    color     : var(--red);
+}
+
+.button.invert {
+    color       : var(--white);
+    border-color: var(--white);
+}
+
+.button.invert:hover {
+    color     : var(--red);
+    background: var(--white);
+}
+
+a,
+a img,
+i,
+button,
+header,
+header nav a span,
+.vehicle-select-car,
+.vehicle-select-car table td img,
+section.rental-form-section hgroup,
+.rental-form-section-content,
+section.rental-form-section {
+    -webkit-transition: all 240ms;
+    -moz-transition   : all 240ms;
+    -ms-transition    : all 240ms;
+    -o-transition     : all 240ms;
+    transition        : all 240ms;
+}
+
+
+
+
+
+/* ========== Page Sections ========== */
+
+section {
+    width: 100%
+}
+
+section.background-solid {
+    background: var(--white);
+    position  : relative;
+    z-index   : 10;
+}
+
+.section-inner-wrap {
+    display  : block;
+    position : relative;
+    width    : 94%;
+    height   : 100%;
+    max-width: 1200px;
+    padding  : 20px 0;
+    margin   : 0 auto;
+}
+
+.section-inner-wrap img {
+    max-width: 100%;
+    height   : auto;
+}
+
+
+
+
+
+/* ========== Forms ========== */
+
+form {
+    text-align: center
+}
+
+form label {
+    display  : block;
+    margin   : 38px 0 6px;
+    font-size: 1.1em;
+}
+
+form input {
+    width        : 150px;
+    padding      : 4px 10px;
+    margin       : 5px 0;
+    text-align   : center;
+    font-family  : inherit;
+    font-size    : 0.9em;
+    border       : none;
+    border-bottom: 1px solid #CCC;
+    background   : none;
+    outline-color: var(--red);
+}
+
+form input.phone {
+    width: 80px
+}
+
+form input.date {
+    width: 100px
+}
+
+form input.time {
+    width: 54px
+}
+
+form input.passengers {
+    width: 40px
+}
+
+form label.radio {
+    display    : inline;
+    font-family: inherit;
+    font-size  : 0.9em;
+}
+
+form label.radio input {
+    width       : auto;
+    margin-right: 5px;
+}
+
+form label.disabled {
+    opacity: 0.5
+}
+
+form textarea {
+    width        : 212px;
+    height       : 50px;
+    padding      : 6px 9px;
+    resize       : none;
+    color        : inherit;
+    text-align   : center;
+    font-family  : inherit;
+    font-size    : 0.85em;
+    border       : none;
+    border-bottom: 1px solid #CCC;
+    outline-color: var(--red);
+}
+
+form select {
+    outline-color: var(--red);
+}
+
+form .fail {
+    border-color: var(--red)
+}
+
+form .success {
+    border-color: #1CB246
+}
+
+form .submit.button {
+    margin-top: 40px
+}
+
+form .form-error-message {
+    position        : absolute;
+    left            : 0;
+    top             : 0;
+    margin-top      : 14px;
+    padding         : 5px 10px;
+    box-shadow      : 0 0 6px rgba(0, 0, 0, 0.25);
+    color           : var(--red);
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+form #form-loader {
+    margin: 10px 0 0
+}
+
+form .submit-response {
+    margin: 20px 0 5px
+}
+
+
+
+
+/* ========= Header ========== */
+
+header {
+    position  : relative;
+    left      : 0;
+    top       : 0;
+    z-index   : 1000;
+    width     : 100%;
+    background: var(--red)
+}
+
+header .section-inner-wrap {
+    padding: 15px 0
+}
+
+header .logo {
+    margin: 10px 0 3px;
+}
+
+header nav {
+    position : absolute;
+    right    : 0;
+    top      : 35px;
+    height   : 100%;
+    color    : var(--white);
+    font-size: 1.1em;
+}
+
+header nav * {
+    color: var(--white);
+}
+
+header nav a {
+    display: inline-block;
+    margin : 0 15px;
+}
+
+header nav a:last-child {
+    margin-right: 0;
+}
+
+header nav a.current {
+    opacity: 1
+}
+
+header nav a.current span {
+    border-bottom: 1px solid #FFF
+}
+
+header #mobile-menu {
+    display: none;
+}
+
+
+
+
+
+/* ========== Masthead Section ========== */
+
+section.masthead {
+    display: block;
+    padding: 60px 0 140px;
+}
+
+section.masthead .background {
+    position       : fixed;
+    left           : -10px;
+    top            : -10px;
+    right          : -10px;
+    bottom         : -10px;
+    z-index        : -1;
+    background     : url('images/TITI-Office_Photo2.jpg') center -200px no-repeat;
+    background-size: cover;
+}
+
+/* #information-page section.masthead .background { background: url('images/TITI-Office_Photo3.jpg') center -200px no-repeat; } */
+/* #contact-page section.masthead .background { background: url('images/TITI-Office_Photo.jpg') center -200px no-repeat; } */
+section.masthead .overlay {
+    width     : 100%;
+    height    : 100%;
+    position  : absolute;
+    left      : 0;
+    top       : 0;
+    background: var(--grey);
+    opacity   : 0.5;
+}
+
+section.masthead hgroup {
+    margin     : 60px 0 0 0;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    color      : var(--white);
+}
+
+section.masthead hgroup h3 {
+    padding: 0
+}
+
+section.masthead .section-inner-wrap {
+    padding: 0
+}
+
+#rentals-page section.masthead hgroup {
+    margin-bottom: 20px
+}
+
+
+
+
+
+/* ========== Rental Quick Search Box ========== */
+
+.quick-search-box {
+    max-width    : 600px;
+    margin       : 0 auto;
+    padding      : 20px;
+    background   : rgba(255, 255, 255, 0.9);
+    text-align   : center;
+    box-shadow   : 0 0 6px rgba(0, 0, 0, 0.25);
+    border-radius: 100px;
+}
+
+.quick-search-box label,
+.quick-search-box a.submit.button {
+    margin        : 0 0 0 30px;
+    letter-spacing: 0;
+}
+
+.quick-search-box label {
+    font-size: 1em;
+}
+
+.quick-search-box form {
+    display    : flex;
+    align-items: center;
+    flex-wrap  : wrap;
+}
+
+
+
+
+/* ========== Features Section =========== */
+
+.feature-box {
+    float     : left;
+    width     : 40%;
+    min-height: 60px;
+    padding   : 15px 5%;
+}
+
+.feature-box img {
+    float  : left;
+    margin : 5px 20px 25px 0;
+    opacity: 0.5;
+}
+
+.feature-box h4 {
+    text-align: left
+}
+
+.feature-box p {
+    text-align: left;
+}
+
+
+
+
+
+
+
+/* ========== Vehicle Select Section ========== */
+
+section.vehicle-select nav {
+    text-align: center;
+    padding   : 30px 0 40px 0;
+}
+
+section.vehicle-select nav a {
+    margin: 0 5px;
+}
+
+section.vehicle-select nav a.current {
+    cursor    : default;
+    color     : var(--red);
+    background: var(--white)
+}
+
+section.vehicle-select nav a.current:hover {
+    opacity: 1
+}
+
+section.vehicle-select select {
+    display      : none;
+    padding      : 7px 20px 14px !important;
+    width        : 160px;
+    height       : 50px;
+    text-align   : center;
+    margin       : 20px auto 30px;
+    font-size    : 1.2em;
+    outline-color: var(--red);
+}
+
+section.vehicle-select hgroup,
+section.vehicle-select h3 {
+    padding-bottom: 0;
+}
+
+.vehicle-select-all-vehicles {
+    display        : flex;
+    flex-wrap      : wrap;
+    gap            : 2%;
+    justify-content: center;
+}
+
+.vehicle-select-car {
+    position     : relative;
+    width        : 31%;
+    margin-bottom: 50px;
+    border       : 2px solid #DDD;
+    cursor       : pointer;
+    border-radius: 20px;
+    overflow     : hidden;
+}
+
+.vehicle-select-car:hover {
+    box-shadow  : 0 2px 10px rgba(0, 0, 0, 0.5);
+    transform   : translateY(-3px);
+    border-color: var(--red);
+}
+
+.vehicle-select-car .vehicle-image {
+    width: 100%;
+}
+
+.vehicle-select-car h4 {
+    margin        : 10px 0 20px 20px;
+    text-align    : left;
+    width         : calc(100% - 80px) !important;
+    float         : left;
+    font-size     : 1.4em;
+    line-height   : 1.5em;
+    letter-spacing: 0;
+}
+
+.vehicle-select-car .vehicle-price-day,
+.vehicle-select-car .vehicle-price-twoday {
+    position   : absolute;
+    right      : 0;
+    text-align : right;
+    margin     : 15px 20px 0 0;
+    font-family: var(--font-body);
+    line-height: 17px;
+}
+
+.vehicle-select-car .vehicle-price-twoday {
+    bottom: 13px
+}
+
+.vehicle-select-car .price {
+    font-size  : 1.6em;
+    font-weight: 800;
+}
+
+.vehicle-select-car .days {
+    font-size: 0.7em;
+    position : relative;
+    top      : -4px;
+    right    : 1px;
+}
+
+.vehicle-select-car .vehicle-features {
+    clear     : both;
+    display   : flex;
+    gap       : 30px;
+    margin    : 70px 0 6px 20px;
+    font      : 0.8em var(--font-body);
+    text-align: center;
+    position  : relative;
+    top       : -10px
+}
+
+
+
+
+
+/* ========== Rental Form Page ========== */
+
+section.rental-form-section {
+    padding      : 10px 0;
+    border-bottom: solid 1px #CCC;
+}
+
+section.rental-form-section .section-inner-wrap {
+    padding: 10px 0
+}
+
+section.rental-form-section hgroup {
+    padding: 5px 0 2px
+}
+
+section.rental-form-section hgroup h3 {
+    padding    : 6px 0 6px 0;
+    font       : 1em var(--font-body);
+    font-weight: 600;
+}
+
+section.rental-form-section .rental-form-section-content {
+    display: none
+}
+
+section.rental-form-section.current .section-inner-wrap {
+    padding: 15px 0
+}
+
+section.rental-form-section.current .rental-form-section-content {
+    display: block
+}
+
+section.rental-form-section.current {
+    opacity: 1;
+    padding: 15px 0 12px;
+}
+
+section.rental-form-section.complete:not(.current) hgroup {
+    cursor: pointer
+}
+
+section.rental-form-section.complete:hover {
+    opacity: 1
+}
+
+section.rental-form-section h2 img {
+    display : none;
+    position: relative;
+    top     : 2px
+}
+
+section.rental-form-section.complete h2 img {
+    display: inline-block;
+}
+
+
+/* --- Vehicle Select Section --- */
+section.rental-form-section.vehicle-select {
+    margin-top: 0
+}
+
+section.rental-form-section.vehicle-select .vehicle-select-car.selected {
+    border: 2px solid var(--red)
+}
+
+section.rental-form-section.submit {
+    text-align: center
+}
+
+section.rental-form-section.submit h5 {
+    margin     : 4px 0 3px;
+    font-weight: 300;
+}
+
+section.rental-form-section.submit h4 {
+    font-weight: 300
+}
+
+section.rental-form-section.submit .submit.button {
+    margin: 15px 0 0;
+}
+
+section.rental-form-section.submit .smallprint li {
+    margin-bottom: 5px;
+}
+
+#rental-form-pickuploc {
+    padding   : 8px 10px;
+    border    : 1px solid #CCC !important;
+    background: none;
+}
+
+#rental-form-overview-image {
+    border-radius: 20px;
+    border       : 2px solid #CCC;
+}
+
+/* --- Add Ons Section --- */
+section.rental-form-section.details .rental-form-pickuploc-details {
+    display   : none;
+    margin-top: 6px;
+}
+
+
+
+
+
+/* ========== Other Pages ========== */
+
+#faq-page h3,
+#antigua-page h3,
+#contact-page h3 {
+    margin-top: 10px
+}
+
+#faq-page h4,
+#antigua-page h4,
+#contact-page h4 {
+    margin-top: 2px
+}
+
+#contact-map {
+    display: block;
+    margin : 20px auto;
+}
+
+#faq-page h2 {
+    padding: 40px 0 5px;
+}
+
+.question {
+    padding      : 20px 0 0 0;
+    border-bottom: 1px solid #CCC;
+    cursor       : pointer;
+}
+
+.question h3 {
+    padding: 0 0 15px 0;
+}
+
+.question img {
+    position: relative;
+    top     : 6px;
+    margin  : 5px 3px 0 0;
+}
+
+.question p {
+    max-height: 0;
+    overflow  : hidden;
+    padding   : 0;
+    transition: all 1000ms;
+}
+
+.question.showing p {
+    max-height    : 200px;
+    padding-bottom: 15px;
+}
+
+
+
+#contact-form {
+    width     : 100%;
+    text-align: center;
+}
+
+#contact-form input:not(#contact-submit),
+#contact-form textarea {
+    width        : 300px;
+    max-width    : 94%;
+    margin       : 10px;
+    padding      : 12px 15px 10px 15px;
+    font-size    : 1em;
+    line-height  : 1.5em;
+    background   : transparent;
+    border       : 1px solid var(--grey);
+    text-align   : center;
+    border-radius: 20px;
+}
+
+#contact-form input:not(#contact-submit) {
+    width: 202px;
+}
+
+#contact-form textarea {
+    max-width: 456px;
+    height   : 200px;
+    width    : 82%;
+}
+
+#contact-form input:focus,
+#contact-form textarea:focus {
+    outline: solid 1px var(--blue_light);
+}
+
+#contact-submit {
+    font-size: 1.1em;
+    cursor   : pointer;
+}
+
+#form-status-sending {
+    display: none;
+}
+
+#form-status-error {
+    color  : var(--red);
+    display: none;
+}
+
+#form-status-success {
+    color  : var(--blue_light);
+    display: none;
+}
+
+
+
+
+/* ========== Footer =========== */
+
+footer {
+    position  : relative;
+    background: var(--red);
+    text-align: center;
+    padding   : 30px 0 20px;
+    color     : var(--white);
+}
+
+footer .logo {
+    margin-bottom: 20px;
+}
+
+footer a {
+    color: var(--white);
+}
+
+footer nav {
+    padding: 20px 0 40px
+}
+
+footer nav a {
+    padding: 10px 15px
+}
+
+footer nav a.current {
+    opacity: 1
+}
+
+footer nav a.current span {
+    border-bottom: 1px solid #FFF
+}
+
+footer .copyright {
+    padding: 0 0 0 0;
+    opacity: 0.5;
+}
+
+
+
+
+
+
+
+
+/* ========== Mobile ========== */
+
+@media screen and (max-width: 800px) {
+
+    .vehicle-select-car {
+        width        : 48%;
+        margin-bottom: 40px;
+    }
+
+    .vehicle-select-car h4 {
+        font-size  : 1.3em;
+        line-height: 1.5em;
+    }
+
+    .vehicle-select-car .vehicle-price {
+        margin-top: 18px;
+    }
+
+    .vehicle-select-car .vehicle-price .price {
+        font-size: 1.5em;
+    }
+
+}
+
+
+@media screen and (max-width: 680px) {
+
+    .mobile-hide {
+        display: none;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        letter-spacing: 0;
+    }
+
+    #nav-overlay {
+        display   : none;
+        width     : 100%;
+        height    : 100%;
+        position  : fixed;
+        left      : 0;
+        top       : 0;
+        z-index   : 100;
+        background: var(--red);
+    }
+
+    header {
+        position: absolute
+    }
+
+    header #mobile-menu {
+        display : block;
+        position: absolute;
+        bottom  : 22px;
+        right   : 0;
+        padding : 20px 0 0 20px;
+        opacity : 1 !important;
+    }
+
+    header nav {
+        display : none;
+        width   : 100%;
+        position: absolute;
+        right   : auto;
+        left    : 0;
+        top     : 100%;
+    }
+
+    header nav.showing {
+        display: block
+    }
+
+    header nav a {
+        display      : block;
+        height       : auto;
+        padding      : 20px;
+        margin       : 0;
+        font-size    : 1.2em;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        text-align   : center;
+        opacity      : 1 !important;
+    }
+
+    header nav a:last-child {
+        border-bottom: none
+    }
+
+    section.vehicle-select nav {
+        display: none
+    }
+
+    section.vehicle-select select {
+        display: block;
+    }
+
+    #rentals-page .xdsoft_datetimepicker {
+        margin-left: -40px
+    }
+
+    .feature-box {
+        text-align: center;
+        float     : none;
+        width     : 100%;
+        min-height: 60px;
+        padding   : 15px 0;
+    }
+
+    .feature-box img {
+        float  : none;
+        margin : 0 10px 0 0;
+        opacity: 0.5;
+    }
+
+    .feature-box h4 {
+        text-align: center
+    }
+
+    .feature-box p {
+        text-align: center
+    }
+
+    .quick-search-box {
+        width        : 140px;
+        border-radius: 20px;
+    }
+
+    .quick-search-box label {
+        margin: 0
+    }
+
+    .quick-search-box label:nth-of-type(2) {
+        margin-top: 15px;
+    }
+
+    .quick-search-box a.submit.button {
+        margin: 20px 0 0 0;
+    }
+
+    .quick-search-box form {
+        justify-content: center;
+        flex-direction : column;
+    }
+
+
+}
+
+
+@media screen and (max-width: 480px) {
+
+    h1 {
+        font-size    : 2.6em;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 2em
+    }
+
+
+    .vehicle-select-car {
+        width        : 98%;
+        margin-bottom: 40px;
+    }
+
+    .vehicle-select-car h4 {
+        font-size  : 1.3em;
+        line-height: 1.5em;
+    }
+
+    .vehicle-select-car .vehicle-price {
+        margin-top: 18px;
+    }
+
+    .vehicle-select-car .vehicle-price .price {
+        font-size: 1.5em;
+    }
+
+    footer nav a {
+        display      : block;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    footer nav a:last-child {
+        border-bottom: none
+    }
+
+}
