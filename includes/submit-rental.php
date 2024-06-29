@@ -1,5 +1,7 @@
 <?php
 
+include_once("./env.php");
+
 if (trim($_POST['v']) != '') $vehicle = $_POST['v'];
 else $errors .= 'No Vehicle';
 
@@ -61,7 +63,12 @@ GPS: " . ($gps == 'Yes' ? "Yes" : "No") . "
 Quoted Price: \${$quote}
 ";
 
-    $mail = mail("titi@candw.ag,removed@example.invalid,jrainey@tropicalstudios.com", "New Car Rental Request from Titi Website", $message, "From: request@titirentacarantigua.com\r\nReply-To: $email");
+    $mail = mail(
+        $email_str,
+        "New Car Rental Request from Titi Website",
+        $message,
+        "From: request@titirentacarantigua.com\r\nReply-To: $email"
+    );
     if ($mail === FALSE) {
         echo 'Mail Error';
     } else {
