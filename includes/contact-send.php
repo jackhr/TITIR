@@ -1,5 +1,7 @@
 <?php
 
+include_once("env.php");
+
 $validate = $_POST['h826r2whj4fi_cjz8jxs2zuwahhhk6'];
 if ($validate != '') echo "Error";
 $first_name = $_POST['firstname'];
@@ -8,9 +10,6 @@ $email = $_POST['email'];
 $country = $_POST['country'];
 $page_title = $_POST['pagetitle'];
 $message_post = $_POST['message'];
-
-
-$to = "titi@candw.ag,removed@example.invalid,jrainey@tropicalstudios.com";
 
 $subject = "Someone has contacted you from TitiRentACarAntigua.com";
 
@@ -34,6 +33,6 @@ $message_post
 
 ";
 
-mail($to, $subject, $message, $headers);
+mail($email_str, $subject, $message, $headers);
 
 echo "SUCCESS";

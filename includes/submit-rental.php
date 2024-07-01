@@ -1,6 +1,6 @@
 <?php
 
-include_once("./env.php");
+include_once("env.php");
 
 if (trim($_POST['v']) != '') $vehicle = $_POST['v'];
 else $errors .= 'No Vehicle';
