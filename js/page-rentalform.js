@@ -44,6 +44,7 @@ function pageRentalForm(){
         $('#insurance-vehicle').text($('.vehicle-select-car.selected').data('vehiclename'));
         $('#insurance-price').text($('.vehicle-select-car.selected').data('insurance'));
         $('#rental-form-insurance').attr('insuranceprice',$('.vehicle-select-car.selected').data('insurance'));
+        $('#rental-form-insurance').data('insuranceprice',$('.vehicle-select-car.selected').data('insurance'));
         switch ($('.vehicle-select-car.selected').data('insurance')) {
             case 10: $('#insurance-minimum').text('1500'); break;
             case 15: $('#insurance-minimum').text('2000'); break;
@@ -67,6 +68,7 @@ function pageRentalForm(){
         $('#insurance-vehicle').text($('.vehicle-select-car.selected').data('vehiclename'));
         $('#insurance-price').text($('.vehicle-select-car.selected').data('insurance'));
         $('#rental-form-insurance').attr('insuranceprice',$('.vehicle-select-car.selected').data('insurance'));
+        $('#rental-form-insurance').data('insuranceprice',$('.vehicle-select-car.selected').data('insurance'));
         switch ($('.vehicle-select-car.selected').data('insurance')) {
             case 10: $('#insurance-minimum').text('1500'); break;
             case 15: $('#insurance-minimum').text('2000'); break;
