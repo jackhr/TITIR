@@ -17,7 +17,7 @@
 	<script src="js/datetimepicker/jquery.datetimepicker.js" type="text/javascript"></script>
 	<script src="js/validity/jquery.validity.min.js" type="text/javascript"></script>
 	<?php if ($page == 'rentals') : ?><script src="js/page-rentals.js" type="text/javascript"></script><?php endif; ?>
-	<?php if ($page == 'rentalform') : ?><script src="js/page-rentalform.js" type="text/javascript"></script><?php endif; ?>
+	<?php if ($page == 'rentalform') : ?><script src="js/page-rentalform.js?v=2" type="text/javascript"></script><?php endif; ?>
 	<script>
 	    /* ========== VARIABLES / FUNCTIONS ========== */
 	    function scrollTo(element, speed) {
