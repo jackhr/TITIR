@@ -140,8 +140,16 @@
 
             <form>
                 <label>Insurance Coverage:</label>
-                <label class="radio"><input type="radio" id="rental-form-insurancenone" name="insurance" value="No" data-preview-text="No Insurance" data-insuranceprice="0" checked />No Insurance</label><br />
-                <label class="radio"><input type="radio" id="rental-form-insurance" name="insurance" value="Yes" data-preview-text="With Insurance" data-insuranceprice="10" />With Insurance - $<span id="insurance-price"></span> per Day for <span id="insurance-vehicle"></span></label>
+                <label class="radio"><input type="radio" id="rental-form-insurancenone"
+                        name="insurance"
+                        value="No"
+                        data-preview-text="No Insurance"
+                        data-insuranceprice="0" checked />No Insurance</label><br />
+                <label class="radio"><input type="radio" id="rental-form-insurance"
+                        name="insurance"
+                        value="Yes"
+                        data-preview-text="With Insurance"
+                        data-insuranceprice="10" />With Insurance - $<span id="insurance-price"></span> per Day for <span id="insurance-vehicle"></span></label>
                 <p class="smallprint">Available for damage in excess of $<span id="insurance-minimum"></span>.</p>
                 <label>Add-Ons:</label>
                 <label class="radio"><input type="checkbox" id="rental-form-childseat" data-preview-text="a Child Seat" name="childseat" value="Yes" />Child Seat - $5 per Day</label><br />

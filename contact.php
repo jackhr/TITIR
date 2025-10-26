@@ -21,10 +21,10 @@
         </hgroup>
         <?php include("includes/contact-form.php"); ?>
         <!-- <h4>Titi Rent-a-Car<br>Falmouth Harbour<br>St. Paul's<br>Antigua</h4>
-			<h3>Email: <a href="mailto:titi@candw.ag">titi@candw.ag</a></h3>
-			<h3>Phone: +1 (268) 460-1452</h3>
-			<h3>VHF Channel: #68</h3>
-			<br /> -->
+            <h3>Email: <a href="mailto:titi@candw.ag">titi@candw.ag</a></h3>
+            <h3>Phone: +1 (268) 460-1452</h3>
+            <h3>VHF Channel: #68</h3>
+            <br /> -->
 
     </div>
 </section>

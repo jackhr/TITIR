@@ -15,10 +15,6 @@
 
 <section class="features background-solid">
     <div class="section-inner-wrap">
-        <!-- <hgroup>
-				<h2>Frequntly Asked Questions</h2>
-			</hgroup> -->
-
 
         <h2>General Information</h2>
 
