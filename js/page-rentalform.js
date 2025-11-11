@@ -45,11 +45,17 @@ function pageRentalForm() {
         $('#insurance-price').text($('.vehicle-select-car.selected').data('insurance'));
         $('#rental-form-insurance').attr('insuranceprice', $('.vehicle-select-car.selected').data('insurance'));
         $('#rental-form-insurance').data('insuranceprice', $('.vehicle-select-car.selected').data('insurance'));
-        switch ($('.vehicle-select-car.selected').data('insurance')) {
-            case 10: $('#insurance-minimum').text('1500'); break;
-            case 15: $('#insurance-minimum').text('2000'); break;
-            case 20: $('#insurance-minimum').text('2500'); break;
-            case 30: $('#insurance-minimum').text('3000'); break;
+        switch ($('.vehicle-select-car.selected').data('vehiclecategory')) {
+            case "C-2": $('#insurance-minimum').text('1500'); break;
+            case "C-1": $('#insurance-minimum').text('1500'); break;
+            case "B-2": $('#insurance-minimum').text('1800'); break;
+            case "B-1": $('#insurance-minimum').text('2300'); break;
+            case "A-3": $('#insurance-minimum').text('2800'); break;
+            case "A-2": $('#insurance-minimum').text('2800'); break;
+            case "AA-1": $('#insurance-minimum').text('3000'); break;
+            case "A-1": $('#insurance-minimum').text('3500'); break;
+            case "A-A": $('#insurance-minimum').text('4000'); break;
+            case "VIP": $('#insurance-minimum').text('0'); break;
             default: $('#insurance-minimum').text('1500'); break;
         }
         // Move to next section
@@ -58,6 +64,13 @@ function pageRentalForm() {
         scrollTo($('.rental-form-section[data-section-index=2]'));
     }
     $('.vehicle-select-car').on('click', function () {
+        console.log("STATE:", STATE);
+        STATE.selectedVehicle = STATE.vehicles.find(v => v.slug === $(this).data('vehicleslug'));
+        console.log('Selected vehicle:', STATE.selectedVehicle);
+        const isVip = $(this).data('is-vip') === 1;
+        $('[data-group="non-vip"]').toggle(!isVip);
+        $('.rental-overview-content').hide();
+        $('.rental-overview-content' + (isVip ? '.vip' : '.non-vip')).show();
         $('.vehicle-select-car').removeClass('selected');
         $('#rental-form-vehicle-selected').val($(this).data('vehiclename'));
         $(this).addClass('selected');
@@ -69,11 +82,17 @@ function pageRentalForm() {
         $('#insurance-price').text($('.vehicle-select-car.selected').data('insurance'));
         $('#rental-form-insurance').attr('insuranceprice', $('.vehicle-select-car.selected').data('insurance'));
         $('#rental-form-insurance').data('insuranceprice', $('.vehicle-select-car.selected').data('insurance'));
-        switch ($('.vehicle-select-car.selected').data('insurance')) {
-            case 10: $('#insurance-minimum').text('1500'); break;
-            case 15: $('#insurance-minimum').text('2000'); break;
-            case 20: $('#insurance-minimum').text('2500'); break;
-            case 30: $('#insurance-minimum').text('3000'); break;
+        switch ($('.vehicle-select-car.selected').data('vehiclecategory')) {
+            case "C-2": $('#insurance-minimum').text('1500'); break;
+            case "C-1": $('#insurance-minimum').text('1500'); break;
+            case "B-2": $('#insurance-minimum').text('1800'); break;
+            case "B-1": $('#insurance-minimum').text('2300'); break;
+            case "A-3": $('#insurance-minimum').text('2800'); break;
+            case "A-2": $('#insurance-minimum').text('2800'); break;
+            case "AA-1": $('#insurance-minimum').text('3000'); break;
+            case "A-1": $('#insurance-minimum').text('3500'); break;
+            case "A-A": $('#insurance-minimum').text('4000'); break;
+            case "VIP": $('#insurance-minimum').text('0'); break;
             default: $('#insurance-minimum').text('1500'); break;
         }
 
@@ -120,7 +139,7 @@ function pageRentalForm() {
         $('input#rental-form-name').require('Enter your name.');
         $('input#rental-form-phone').require('Enter your phone number.').match('number', 'Enter your phone number without dashes or spaces.');
         $('input#rental-form-email').require('Enter your email.').match('email', 'Enter a valid email.');
-        $('input#rental-form-licencenumber').require('Enter your license number.');
+        if (STATE.selectedVehicle.category !== 'VIP') $('input#rental-form-licencenumber').require('Enter your license number.');
         min = new Date($('#rental-form-dropoff').val());
         min.setDate(min.getDate() + 1);
         max.setFullYear(max.getFullYear() + 50);
@@ -138,15 +157,29 @@ function pageRentalForm() {
             $('.rental-form-section.current').removeClass('current').addClass('complete');
             $('.rental-form-section[data-section-index=3]').addClass('current');
             scrollTo($('.rental-form-section[data-section-index=3]'));
+            console.log("here");
+            $('#preview-addons').html("");
         }
 
     });
 
     /* ========== ADD-ONS SECTION ========== */
     $('.rental-form-section.add-ons form').submit(function (e) {
-
-        var insuranceText = '... With ' + $('input[name="insurance"]:checked').attr('data-preview-text');
-        insuranceText += $('#rental-form-childseat:checked').length ? ' &amp; ' + $('#rental-form-childseat:checked').attr('data-preview-text') : '';
+        const selectedVehicle = STATE.selectedVehicle;
+        let insuranceText = '... ';
+        if (selectedVehicle.category === 'VIP') {
+            insuranceText += 'With ';
+            const hasChildSeat = $('#rental-form-childseat').is(':checked');
+            insuranceText += hasChildSeat ? 'Child Seat' : ' No Child Seat';
+            console.log("insuranceText for VIP:", insuranceText);
+        } else {
+            insuranceText += $('input[name="insurance"]:checked').attr('data-preview-text');
+            if ($('#rental-form-childseat:checked').length) {
+                insuranceText += ' &amp; ' + $('#rental-form-childseat:checked').attr('data-preview-text');
+            }
+            console.log("insuranceText for non-VIP:", insuranceText);
+        }
+        console.log("Final insuranceText:", insuranceText);
         $('#preview-addons').html(insuranceText);
         $('.rental-form-section.current').removeClass('current').addClass('complete');
         $('.rental-form-section[data-section-index=4]').addClass('current');
@@ -188,10 +221,11 @@ function pageRentalForm() {
         var formData = $(this).serialize() + '&' + $('.rental-form-section.details form').serialize() + '&' + $('.rental-form-section.add-ons form').serialize();
         $.ajax({
             type: 'POST',
-            url: 'includes/submit-rental.php',
+            url: 'includes/email-request.php',
             data: formData, // serializes the form's elements.
             success: function (data) {
                 // alert(data); // show response from the php script.
+                console.log("Response from email-request.php:", data);
                 if (data == 'Success') {
                     setTimeout(function () {
                         $('#form-loader').remove();

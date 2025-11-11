@@ -37,6 +37,11 @@
 		</hgroup>
 		<p class="center clear"><br />Titi Rent A Car provides exceptional car, jeep, and mini-van rentals. Rates are available by the day, for a number of days, a week, or longer. Titi ensures that his guests are personally met on arrival at the airport, whatever the time, and presented with a well-maintained and regularly serviced vehicle ensuring your independence while on the island. As well, town car service for functions and airport pick-up and drop-off are available to ensure your travels are comfortable and pleasant.</p>
 		<div class="clear"></div>
+		<hgroup style="margin-top: 54px;">
+			<h2>VIP Services</h2>
+		</hgroup>
+		<p class="center clear"><br />Whether it’s a glamorous wedding, a red carpet affair, or a private airport pickup, our elite fleet — featuring Porsche, BMW, Cadillac Escalade, and Toyota Hiace Passenger Bus — redefines what it means to arrive in style. With a professional chauffeur behind every wheel, this isn’t just transportation — it’s a curated experience for life’s most exceptional moments.</p>
+		<div class="clear"></div>
 	</div>
 </section>
 
@@ -53,6 +58,8 @@
 			<a class="button" href="#" id="vehicletype-suv">SUV</a>
 			<a class="button" href="#" id="vehicletype-truck">Truck</a>
 			<a class="button" href="#" id="vehicletype-van">Van</a>
+			<hr>
+			<a class="button" href="#" id="vehicletype-vip">VIP</a>
 		</nav>
 		<select class="vehicle-select button">
 			<option value="all" selected="selected">Filter Vehicles</option>
@@ -61,12 +68,31 @@
 			<option value="suv">SUVs</option>
 			<option value="truck">Trucks</option>
 			<option value="van">Vans</option>
+			<option value="vip">VIP</option>
 		</select>
 		<div class="vehicle-select-all-vehicles">
 			<?php
-			if ($result = mysqli_query($con, "SELECT * FROM vehicles WHERE showing='1' && type!='vip' && type!='taxi' ORDER BY price_day, vehicle")) {
+			$rows = array();
+			if ($result = mysqli_query($con, "
+				SELECT * FROM vehicles 
+				WHERE showing = '1' 
+				AND type != 'taxi'
+				AND category != 'VIP'
+				ORDER BY price_day, vehicle;")) {
 				$vehicles = $result;
-				$rows = array();
+				while ($row = mysqli_fetch_assoc($vehicles)) {
+					$rows[] = $row;
+				}
+			} else {
+				echo 'error';
+			}
+
+			if ($result = mysqli_query($con, "
+				SELECT * FROM vehicles 
+				WHERE showing = '1'
+				AND category = 'VIP'
+				ORDER BY vip_order")) {
+				$vehicles = $result;
 				while ($row = mysqli_fetch_assoc($vehicles)) {
 					$rows[] = $row;
 				}
@@ -76,16 +102,31 @@
 
 			?>
 			<?php foreach ($rows as $vehicle) : ?>
-				<div class="vehicle-select-car vehicletype-<?php echo $vehicle['type']; ?>" data-vehicletype="<?php echo $vehicle['type'] ?>" data-vehicle-slug="<?php echo $vehicle['slug']; ?>">
+				<div
+					class="vehicle-select-car vehicletype-<?php echo $vehicle['type']; ?>"
+					data-vehicletype="<?php echo $vehicle['type'] ?>"
+					data-vehiclecategory="<?php echo $vehicle['category'] ?>"
+					data-vehicle-slug="<?php echo $vehicle['slug']; ?>">
 					<img class="vehicle-image" src="images/vehicles/<?php echo (file_exists("images/vehicles/" . $vehicle['slug'] . ".jpg") ? $vehicle['slug'] : 'unavailable'); ?>.jpg" width="250" height="125" />
 					<h4><?php echo $vehicle['vehicle']; ?></h4>
 
-					<div class="vehicle-price-day">
-						<span class="dollar-sign">$</span><span class="price"><?php echo $vehicle['price_day'] ?></span><br><span class="days">1 Day</span>
-					</div>
-					<div class="vehicle-price-twoday">
-						<span class="dollar-sign">$</span><span class="price"><?php echo $vehicle['price_twoday_high'] ?></span><br><span class="days">2+ Days</span>
-					</div>
+					<?php if (isset($vehicle['category']) && strtoupper($vehicle['category']) === 'VIP') : ?>
+						<div class="vehicle-price-day vip">
+							<span class="price">VIP</span><br>
+						</div>
+						<div class="vehicle-price-twoday vip">
+							<span class="price">Price on Request</span><br>
+						</div>
+					<?php else : ?>
+						<div class="vehicle-price-day">
+							<span class="dollar-sign">$</span><span class="price"><?php echo $vehicle['price_day']; ?></span><br>
+							<span class="days">1 Day</span>
+						</div>
+						<div class="vehicle-price-twoday">
+							<span class="dollar-sign">$</span><span class="price"><?php echo $vehicle['price_twoday_high']; ?></span><br>
+							<span class="days">2+ Days</span>
+						</div>
+					<?php endif; ?>
 					<div class="vehicle-features">
 						<div><img src="images/icon/people.svg" width="25" height="25" /><br><?php echo $vehicle['people']; ?></div>
 						<div><img src="images/icon/car.svg" width="25" height="25" /><br><?php echo $vehicle['4wd'] ? '4WD' : '2WD'; ?></div>

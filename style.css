@@ -464,8 +464,10 @@ section.masthead .section-inner-wrap {
 /* ========== Vehicle Select Section ========== */
 
 section.vehicle-select nav {
-	text-align: center;
-	padding   : 30px 0 40px 0;
+	text-align     : center;
+	padding        : 30px 0 40px 0;
+	display        : flex;
+	justify-content: center;
 }
 
 section.vehicle-select nav a {
@@ -570,6 +572,18 @@ section.vehicle-select h3 {
 	text-align: center;
 	position  : relative;
 	top       : -10px
+}
+
+.vehicle-select-car .vehicle-price-day.vip {
+	color: var(--red);
+}
+
+.vehicle-select-car .vehicle-price-twoday.vip {
+	bottom: 16px;
+}
+
+.vehicle-price-twoday.vip .price {
+	font-size: 16px;
 }
 
 

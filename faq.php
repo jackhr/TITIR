@@ -40,7 +40,7 @@
         <div class="question">
             <h3><img src="images/icon/dropdown.svg" width="24">Gas Stations</h3>
             <p>There are quite a few gas/petrol stations throughout the island. Some are full-service stations that provide tire changes/repair and other services, and others are just to get gas/petrol/diesel. In Antigua, the service station attendant pumps your gas. You do not pump your own gas. You simply tell them how much you need, and they will take care of the rest.</p>
-            <p>All vehicles are rented with a full tank of gas and if on return it is not full the total cost to refill will be tripled and charges plus a US$10.00 fee.</p>
+            <p>All vehicles are rented with a full tank of gas and if on return it is not full the total cost to refill will be tripled and charges plus a US$30.00 fee.</p>
         </div>
 
         <h2>Insurance</h2>
@@ -50,7 +50,7 @@
         </div>
         <div class="question">
             <h3><img src="images/icon/dropdown.svg" width="24">Optional Collision Damage Waiver (CDW)</h3>
-            <p>Collision Damage Waiver (CDW) will relieve you of your responsibility for all or part of any rental car damage under the terms of the car rental agreement that may occur during the rental period and is highly recommended. Optional basic excess waiver (CDW) is available from us at US$10.00, US$15.00, US$20.00, and US$30.00 depending on the vehicle. If this CDW is purchased, responsibility for the deductible is reduced to US$1500.00, US$2000.00, US$2500.00, or US$3000.00 depending on the option taken. This does not include damage to rims, tyres, interior, windshields, electronic keys, and key fobs.</p>
+            <p>Collision Damage Waiver (CDW) will relieve you of your responsibility for all or part of any rental car damage under the terms of the car rental agreement that may occur during the rental period and is highly recommended. Optional basic excess waiver (CDW) is available from us at US$10.00, US$15.00, US$20.00, US$25.00, US$30.00 and US$40.00 depending on the vehicle. If this CDW is purchased, responsibility for the deductible is reduced to US$1500.00, US$1800.00, US$2300.00, US$2800.00, US$3000.00, US$3500.00, or US$4000.00 depending on the option taken. This does not include damage to rims, tyres, interior, windshields, electronic keys, and key fobs.</p>
         </div>
         <div class="question">
             <h3><img src="images/icon/dropdown.svg" width="24">Tyre damage</h3>

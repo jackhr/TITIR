@@ -28,7 +28,8 @@
                 <a class="button" href="#" id="vehicletype-suv">SUV</a>
                 <a class="button" href="#" id="vehicletype-truck">Truck</a>
                 <a class="button" href="#" id="vehicletype-van">Van</a>
-
+                <hr>
+                <a class="button" href="#" id="vehicletype-vip">VIP</a>
             </nav>
             <select class="vehicle-select">
                 <option value="all" selected="selected">All Vehicles</option>
@@ -37,12 +38,31 @@
                 <option value="suv">SUVs</option>
                 <option value="truck">Trucks</option>
                 <option value="van">Vans</option>
+                <option value="vip">VIP</option>
             </select>
             <div class="vehicle-select-all-vehicles">
                 <?php
-                if ($result = mysqli_query($con, "SELECT * FROM vehicles WHERE showing='1' && type!='vip' && type!='taxi' ORDER BY vehicle, price_day")) {
+                $rows = array();
+                if ($result = mysqli_query($con, "
+                    SELECT * FROM vehicles 
+                    WHERE showing = '1' 
+                    AND type != 'taxi'
+                    AND category != 'VIP'
+                    ORDER BY price_day, vehicle;")) {
                     $vehicles = $result;
-                    $rows = array();
+                    while ($row = mysqli_fetch_assoc($vehicles)) {
+                        $rows[] = $row;
+                    }
+                } else {
+                    echo 'error';
+                }
+
+                if ($result = mysqli_query($con, "
+                    SELECT * FROM vehicles 
+                    WHERE showing = '1'
+                    AND category = 'VIP'
+                    ORDER BY vip_order")) {
+                    $vehicles = $result;
                     while ($row = mysqli_fetch_assoc($vehicles)) {
                         $rows[] = $row;
                     }
@@ -52,6 +72,19 @@
                 ?>
                 <?php
                 // Check if pickup date is in low season
+                $selectedVehicle = null;
+                $is_vip = false;
+                if (isset($_GET['v'])) {
+                    foreach ($rows as $vehicle) {
+                        if ($vehicle['slug'] == $_GET['v']) {
+                            $selectedVehicle = $vehicle;
+                            if ($vehicle['category'] === 'VIP') {
+                                $is_vip = true;
+                            }
+                            break;
+                        }
+                    }
+                }
                 $pickupDate = $_GET['itinS'] ? new DateTime($_GET['itinS']) : new DateTime('tomorrow');
                 $dropoffDate = new DateTime($_GET['itinE']);
                 $lowSeason1Start = new DateTime('Jun 01');
@@ -63,16 +96,36 @@
                 else $lowSeason = FALSE;
                 ?>
                 <?php foreach ($rows as $vehicle) : ?>
-                    <div class="vehicle-select-car vehicletype-<?php echo $vehicle['type']; ?> <?php echo $vehicle['slug'] == $_GET['v'] ? 'selected' : ''; ?>" data-vehiclename="<?php echo $vehicle['vehicle'] ?>" data-vehicleslug="<?php echo $vehicle['slug'] ?>" data-vehicletype="<?php echo $vehicle['type'] ?>" data-vehiclepriceday="<?php echo $vehicle['price_day'] ?>" data-vehiclepricetwoday="<?php echo $lowSeason ? $vehicle['price_twoday_low'] : $vehicle['price_twoday_high']; ?>" data-vehiclepriceweek="<?php echo $lowSeason ? $vehicle['price_week_low'] : $vehicle['price_week_high']; ?>" data-insurance="<?php echo $vehicle['insurance'] ?>">
+                    <div class="vehicle-select-car vehicletype-<?php echo $vehicle['type']; ?> <?php echo $vehicle['slug'] == $_GET['v'] ? 'selected' : ''; ?>"
+                        data-vehiclename="<?php echo $vehicle['vehicle'] ?>"
+                        data-vehicleslug="<?php echo $vehicle['slug'] ?>"
+                        data-vehicletype="<?php echo $vehicle['type'] ?>"
+                        data-vehiclecategory="<?php echo $vehicle['category'] ?>"
+                        data-vehiclepriceday="<?php echo $vehicle['price_day'] ?>"
+                        data-vehiclepricetwoday="<?php echo $lowSeason ? $vehicle['price_twoday_low'] : $vehicle['price_twoday_high']; ?>"
+                        data-vehiclepriceweek="<?php echo $lowSeason ? $vehicle['price_week_low'] : $vehicle['price_week_high']; ?>"
+                        data-insurance="<?php echo $vehicle['insurance'] ?>"
+                        data-is-vip="<?php echo (isset($vehicle['category']) && strtoupper($vehicle['category']) === 'VIP') ? '1' : '0'; ?>">
+
                         <img class="vehicle-image" src="images/vehicles/<?php echo (file_exists("images/vehicles/" . $vehicle['slug'] . ".jpg") ? $vehicle['slug'] : 'unavailable'); ?>.jpg" width="250" height="125" />
                         <h4><?php echo $vehicle['vehicle']; ?></h4>
 
-                        <div class="vehicle-price-day">
-                            <span class="dollar-sign">$</span><span class="price"><?php echo $vehicle['price_day'] ?></span><br><span class="days">1 Day</span>
-                        </div>
-                        <div class="vehicle-price-twoday">
-                            <span class="dollar-sign">$</span><span class="price"><?php echo $vehicle['price_twoday_high'] ?></span><br><span class="days">2+ Days</span>
-                        </div>
+                        <?php if ($vehicle['category'] === 'VIP') : ?>
+                            <div class="vehicle-price-day vip">
+                                <span class="price"><?php echo $vehicle['category'] ?></span>
+                            </div>
+                            <div class="vehicle-price-twoday vip">
+                                <span class="price">Price on Request</span>
+                            </div>
+                        <?php else : ?>
+                            <div class="vehicle-price-day">
+                                <span class="dollar-sign">$</span><span class="price"><?php echo $vehicle['price_day'] ?></span><br><span class="days">1 Day</span>
+                            </div>
+                            <div class="vehicle-price-twoday">
+                                <span class="dollar-sign">$</span><span class="price"><?php echo $vehicle['price_twoday_high'] ?></span><br><span class="days">2+ Days</span>
+                            </div>
+                        <?php endif; ?>
+
                         <div class="vehicle-features">
                             <div><img src="images/icon/people.svg" width="25" height="25" /><br><?php echo $vehicle['people']; ?></div>
                             <div><img src="images/icon/car.svg" width="25" height="25" /><br><?php echo $vehicle['4wd'] ? '4WD' : '2WD'; ?></div>
@@ -139,18 +192,26 @@
         <div class="rental-form-section-content">
 
             <form>
-                <label>Insurance Coverage:</label>
-                <label class="radio"><input type="radio" id="rental-form-insurancenone"
+                <label data-group="non-vip">Insurance Coverage:</label>
+                <label data-group="non-vip" class="radio">
+                    <input
+                        type="radio"
+                        id="rental-form-insurancenone"
                         name="insurance"
                         value="No"
-                        data-preview-text="No Insurance"
-                        data-insuranceprice="0" checked />No Insurance</label><br />
-                <label class="radio"><input type="radio" id="rental-form-insurance"
+                        data-preview-text="With No Insurance"
+                        data-insuranceprice="0"
+                        checked />No Insurance</label>
+                <br data-group="non-vip" />
+                <label data-group="non-vip" class="radio">
+                    <input
+                        type="radio"
+                        id="rental-form-insurance"
                         name="insurance"
                         value="Yes"
                         data-preview-text="With Insurance"
                         data-insuranceprice="10" />With Insurance - $<span id="insurance-price"></span> per Day for <span id="insurance-vehicle"></span></label>
-                <p class="smallprint">Available for damage in excess of $<span id="insurance-minimum"></span>.</p>
+                <p data-group="non-vip" class="smallprint">Available for damage in excess of $<span id="insurance-minimum"></span>.</p>
                 <label>Add-Ons:</label>
                 <label class="radio"><input type="checkbox" id="rental-form-childseat" data-preview-text="a Child Seat" name="childseat" value="Yes" />Child Seat - $5 per Day</label><br />
                 <a href="#" class="button submit">Continue</a>
@@ -170,14 +231,23 @@
         <div class="rental-form-section-content">
             <br />
             <img id="rental-form-overview-image" src="images/vehicles/kia_picanto.jpg" width="300" height="" />
-            <h3><span id="rental-form-overview-vehicle">Vehicle Name</span>: <span id="rental-form-overview-vehicleprice">$50 per Day</span></h3>
-            <h4 id="rental-form-overview-insurance">With No Insurance</h4>
-            <h4 id="rental-form-overview-childseat">With a Child Seat: +$5 per Day</h4>
-            <h5>=</h5>
-            <h3>$<span id="rental-form-overview-dayprice">60</span> per Day</h3>
-            <h4>For <span id="rental-form-overview-daycount">5 Days</span></h4>
-            <h5>=</h5>
-            <h2>$<span id="rental-form-overview-total">400</span> Total</h2>
+            <div class="rental-overview-content vip" <?php echo $is_vip ? "" : 'style="display: none;"'; ?>>
+                <h3><span id="rental-form-overview-vehicle">Vehicle Name</span></h3>
+                <h4 id="rental-form-overview-childseat">With a Child Seat: +$5 per Day</h4>
+                <h4>For <span id="rental-form-overview-daycount">5 Days</span></h4>
+                <h5>=</h5>
+                <h2>Price on Request</h2>
+            </div>
+            <div class="rental-overview-content non-vip" <?php echo $is_vip ? 'style="display: none;"' : ""; ?>>
+                <h3><span id="rental-form-overview-vehicle">Vehicle Name</span>: <span id="rental-form-overview-vehicleprice">$50 per Day</span></h3>
+                <h4 id="rental-form-overview-insurance">With No Insurance</h4>
+                <h4 id="rental-form-overview-childseat">With a Child Seat: +$5 per Day</h4>
+                <h5>=</h5>
+                <h3>$<span id="rental-form-overview-dayprice">60</span> per Day</h3>
+                <h4>For <span id="rental-form-overview-daycount">5 Days</span></h4>
+                <h5>=</h5>
+                <h2>$<span id="rental-form-overview-total">400</span> Total</h2>
+            </div>
             <form>
                 <a href="#" class="button submit">Submit Rental Request</a>
                 <input type="hidden" id="rental-form-vehicle-selected" name="v" value="None" />
@@ -187,14 +257,30 @@
             <ul class="smallprint">
                 <li>The vehicle models pictured may vary from those available.</li>
                 <li>This request is not a final booking, we'll email you to complete your reservation.</li>
-                <li>An Antiguan Driving Permit is required by the law at a cost of US$20 per driver. Persons renting should be at least 22 years old.</li>
-                <li>An additional US$10 - $20 per hour wil be charged if the vehicle is not returned at the agreed time.</li>
-                <li>Vehicles can be delivered and collected at the Airport or anylocation on island on a min of 2 days rental at no extra cost.</li>
-                <li>Punctured tyres can be repaired through us at an additional minimum charge of US$35.</li>
-                <li>All vehicles are rented with a full tank of gas and if on return it is any less (regardless of the amount) the total cost ot refill with be tripled, plus US$20.00 (charge to go and re-fill).</li>
+                <li data-group="non-vip">An Antiguan Driving Permit is required by the law at a cost of US$20 per driver. Persons renting should be at least 22 years old.</li>
+                <li data-group="non-vip">An additional US$10 - $20 per hour wil be charged if the vehicle is not returned at the agreed time.</li>
+                <li data-group="non-vip">Vehicles can be delivered and collected at the Airport or anylocation on island on a min of 2 days rental at no extra cost.</li>
+                <li data-group="non-vip">Punctured tyres can be repaired through us at an additional minimum charge of US$35.</li>
+                <li data-group="non-vip">All vehicles are rented with a full tank of gas and if on return it is any less (regardless of the amount) the total cost ot refill with be tripled, plus US$20.00 (charge to go and re-fill).</li>
             </ul>
         </div>
     </div>
 </section>
+
+<script>
+    const STATE = {};
+    // hide the vip group elements with jquery
+    $(document).ready(function() {
+        console.log("time now in rental-form:", Date.now());
+        <?php if ($is_vip) : ?>
+            $('[data-group="non-vip"]').hide();
+        <?php endif; ?>
+
+        STATE.vehicles = <?php echo json_encode($rows); ?>;
+        STATE.selectedVehicle = <?php echo json_encode($selectedVehicle); ?>;
+
+        console.log(STATE);
+    });
+</script>
 
 <?php include_once 'includes/footer.php'; ?>
