@@ -47,7 +47,7 @@ if ($errors == '') {
 
     // Admin email
     $adminBody = buildAdminEmailBody($data);
-    $adminSent = sendHtmlEmail("jrainey@tropicalstudios.com, jc2o@mac.com", "New Rental Request from " . $data['name'], $adminBody, $data['email']);
+    $adminSent = sendHtmlEmail("titirentacarantigua@gmail.com, titirentals268@gmail.com, jrainey@tropicalstudios.com, removed@example.invalid", "New Rental Request from " . $data['name'], $adminBody, $data['email']);
 
     echo $adminSent ? 'Success' : 'Mail Error';
 } else {
