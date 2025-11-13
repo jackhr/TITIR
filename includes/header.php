@@ -41,7 +41,13 @@ if ($page == 'rentals') {
         <div class="section-inner-wrap">
             <a href="index.php" class="logo-link"><img class="logo" src="images/TITI-Logo-White.png" width="150" /></a>
             <nav>
-                <a class="<?php if ($page == 'rentals') echo 'current' ?>" href="index.php"><span>Rentals</span></a> <span class="mobile-hide">|</span> <a class="<?php if ($page == 'faq') echo 'current' ?>" href="faq.php"><span>Info & FAQ</span></a> <span class="mobile-hide">|</span> <a target="_blank" href="https://titivacationhomes.com"><span>Vacation Homes<span></a> <span class="mobile-hide">|</span> <a class="<?php if ($page == 'contact') echo 'current' ?>" href="contact.php"><span>Contact<span></a>
+                <a class="<?php if ($page == 'rentals') echo 'current' ?>" href="index.php"><span>Rentals</span></a>
+                <span class="mobile-hide">|</span>
+                <a target="_blank" href="https://titivacationhomes.com"><span>Vacation Homes<span></a>
+                <span class="mobile-hide">|</span>
+                <a class="<?php if ($page == 'contact') echo 'current' ?>" href="contact.php"><span>Contact<span></a>
+                <span class="mobile-hide">|</span>
+                <a class="<?php if ($page == 'faq') echo 'current' ?>" href="faq.php"><span>Info & FAQ</span></a>
             </nav>
             <a id="mobile-menu"><img src="images/menu.png" width="40" height="28" /></a>
         </div>
