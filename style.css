@@ -397,7 +397,18 @@ section.masthead .section-inner-wrap {
 	margin-bottom: 20px
 }
 
+#rentals-page .background {
+	position     : relative;
+	height       : 590px;
+	margin-bottom: -495px;
+	top          : -60px;
+}
 
+#rentals-page .background video {
+	width     : 100%;
+	height    : 590px;
+	object-fit: cover;
+}
 
 
 
