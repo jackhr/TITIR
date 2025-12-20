@@ -386,28 +386,45 @@ section.masthead hgroup {
 }
 
 section.masthead hgroup h3 {
-	padding: 0
+	padding: 0;
 }
 
 section.masthead .section-inner-wrap {
-	padding: 0
+	padding: 0;
+}
+
+#rentals-page section.masthead {
+	display        : flex;
+	position       : relative;
+	align-items    : center;
+	justify-content: center;
+	height         : 740px;
+	padding        : 0;
 }
 
 #rentals-page section.masthead hgroup {
-	margin-bottom: 20px
+	margin-bottom: 20px;
+	margin-top   : 0;
 }
 
 #rentals-page .background {
-	position     : relative;
-	height       : 590px;
-	margin-bottom: -495px;
-	top          : -60px;
+	position: absolute;
+	height  : 100%;
+	top     : 0;
+	left    : 0;
+	right   : 0;
+	bottom  : 0;
 }
 
 #rentals-page .background video {
 	width     : 100%;
-	height    : 590px;
+	height    : 100%;
 	object-fit: cover;
+}
+
+#rentals-page section.masthead .section-inner-wrap {
+	height: max-content;
+	margin: auto;
 }
 
 
