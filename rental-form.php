@@ -1,6 +1,6 @@
 <?php $page = 'rentalform'; ?>
-<?php $title = 'Book Now | Titi Rent-a-Car Antigua'; ?>
-<?php $description = 'Get an instant quote now for your Antigua rental car.'; ?>
+<?php $pageTitle = 'Book Now | Titi Rent-a-Car Antigua'; ?>
+<?php $description = 'Book your Antigua rental car with Titi Rent-a-Car by selecting your vehicle, trip dates, and rental details through our online request form.'; ?>
 <?php include_once 'includes/header.php'; ?>
 
 <section class="masthead background-img">

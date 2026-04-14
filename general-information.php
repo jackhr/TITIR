@@ -1,6 +1,6 @@
 <?php $page = 'information'; ?>
-<?php $title = 'General Information Titi Rent-a-Car Antigua'; ?>
-<?php $description = ''; ?>
+<?php $pageTitle = 'General Information | Titi Rent-a-Car Antigua'; ?>
+<?php $description = 'Read general car rental information for Antigua with Titi Rent-a-Car, including driving rules, insurance details, child seats, gas policies, and security deposit guidance.'; ?>
 <?php include_once 'includes/header.php'; ?>
 
 <section class="masthead background-img">

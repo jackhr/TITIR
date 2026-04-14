@@ -5,7 +5,7 @@
 			<p>Mon-Sat: 08:00 - 17:00 &nbsp; &bull; &nbsp; Sun: 08:00 - 13:00</p>
 			<p class="tel">+1 (268) 460-1452 &nbsp; &bull; &nbsp; VHF #68 &nbsp; &bull; &nbsp; <a href="mailto:titi@candw.ag">titi@candw.ag</a></p>
 			<nav>
-				<a class="<?php if ($page == 'rentals') echo 'current' ?>" href="index.php"><span>Rentals</span></a> | <a class="<?php if ($page == 'faq') echo 'current' ?>" href="faq.php"><span>Info & FAQ</span></a> | <a href="Vacation Homes"><span>Vacation Homes</span></a> | <a class="<?php if ($page == 'contact') echo 'current' ?>" href="contact.php"><span>Contact</span></a>
+				<a class="<?php if ($page == 'rentals') echo 'current' ?>" href="index.php"><span>Rentals</span></a> | <a class="<?php if ($page == 'faq') echo 'current' ?>" href="faq.php"><span>Info & FAQ</span></a> | <a href="https://www.titivacationhomes.com/"><span>Vacation Homes</span></a> | <a class="<?php if ($page == 'contact') echo 'current' ?>" href="contact.php"><span>Contact</span></a>
 			</nav>
 			<p class="smallprint copyright">&copy; <?php echo date('Y'); ?> Titi Rent-a-Car</p>
 		</div>

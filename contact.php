@@ -1,6 +1,6 @@
 <?php $page = 'contact'; ?>
-<?php $title = 'Contact | Titi Rent-a-Car Antigua'; ?>
-<?php $description = 'Fill out or email form, call our office on +1 (268) 460-1452, or radio us on VHF #68.'; ?>
+<?php $pageTitle = 'Contact | Titi Rent-a-Car Antigua'; ?>
+<?php $description = 'Contact Titi Rent-a-Car Antigua easily via our online form, email, phone at +1 (268) 460-1452, or VHF radio #68. We\'re here to assist with your rental needs.'; ?>
 <?php include_once 'includes/header.php'; ?>
 
 <section class="masthead background-img">

@@ -1,6 +1,6 @@
 <?php $page = 'rentals'; ?>
-<?php $title = 'Titi Rent-a-Car Antigua'; ?>
-<?php $description = 'Welcome to Titi Rent-a-Car, with the best selection of rental cars in Antigua.  Competitive prices and vehicles for every need, book online today.'; ?>
+<?php $pageTitle = 'Titi Rent-a-Car Antigua'; ?>
+<?php $description = 'Discover Titi Rent-a-Car in Antigua for top-quality rental cars at competitive prices. Book online easily and enjoy the best vehicle options for your trip.'; ?>
 <?php include_once 'includes/header.php'; ?>
 
 <section class="masthead background-img">

@@ -1,6 +1,6 @@
 <?php $page = 'faq'; ?>
-<?php $title = 'Info & FAQ | Titi Rent-a-Car Antigua'; ?>
-<?php $description = 'Get answers to all your questions about renting a car in Antigua.'; ?>
+<?php $pageTitle = 'Info & FAQ | Titi Rent-a-Car Antigua'; ?>
+<?php $description = 'Get all your car rental questions answered in Antigua with Titi Rent-a-Car. Learn policies, rates, requirements, and tips for a smooth experience.'; ?>
 <?php include_once 'includes/header.php'; ?>
 
 <section class="masthead background-img">
