@@ -15,8 +15,22 @@ if ($page == 'rentals') {
 }
 
 $siteName = 'Titi Rent-a-Car Antigua';
+$siteUrl = 'https://www.titirentacarantigua.com';
 $pageTitle = isset($pageTitle) && trim($pageTitle) !== '' ? trim($pageTitle) : (isset($title) && trim($title) !== '' ? trim($title) : $siteName);
 $metaDescription = isset($description) ? trim($description) : '';
+$canonicalPath = '/';
+
+if ($page === 'contact') {
+    $canonicalPath = '/contact.php';
+} elseif ($page === 'faq') {
+    $canonicalPath = '/faq.php';
+} elseif ($page === 'information') {
+    $canonicalPath = '/general-information.php';
+} elseif ($page === 'rentalform') {
+    $canonicalPath = '/rental-form.php';
+}
+
+$canonicalUrl = $siteUrl . $canonicalPath;
 ?>
 <?php include_once 'connection.php'; ?>
 <!DOCTYPE html>
@@ -26,7 +40,8 @@ $metaDescription = isset($description) ? trim($description) : '';
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
     <meta name="description" content="<?php echo htmlspecialchars($metaDescription, ENT_QUOTES, 'UTF-8'); ?>">
-    <meta property="og:image" itemprop="image" content="https://titirentacarantigua.com/images/TITI-Office_Photo2.jpg">
+    <link rel="canonical" href="<?php echo htmlspecialchars($canonicalUrl, ENT_QUOTES, 'UTF-8'); ?>">
+    <meta property="og:image" itemprop="image" content="https://www.titirentacarantigua.com/images/TITI-Office_Photo2.jpg">
     <title><?php echo htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8'); ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
