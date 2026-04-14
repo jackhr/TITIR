@@ -28,8 +28,6 @@ if ($page === 'contact') {
     $canonicalPath = '/contact.php';
 } elseif ($page === 'faq') {
     $canonicalPath = '/faq.php';
-} elseif ($page === 'information') {
-    $canonicalPath = '/general-information.php';
 } elseif ($page === 'rentalform') {
     $canonicalPath = '/rental-form.php';
 }
@@ -148,9 +146,9 @@ $jsonLd = array(
     <div id="nav-overlay"></div>
     <header>
         <div class="section-inner-wrap">
-            <a href="index.php" class="logo-link"><img class="logo" src="images/TITI-Logo-White.png" width="150" alt="Titi Rent-a-Car Antigua logo" /></a>
+            <a href="/" class="logo-link"><img class="logo" src="images/TITI-Logo-White.png" width="150" alt="Titi Rent-a-Car Antigua logo" /></a>
             <nav>
-                <a class="<?php if ($page == 'rentals') echo 'current' ?>" href="index.php"><span>Rentals</span></a>
+                <a class="<?php if ($page == 'rentals') echo 'current' ?>" href="/"><span>Rentals</span></a>
                 <span class="mobile-hide">|</span>
                 <a target="_blank" href="https://titivacationhomes.com"><span>Vacation Homes<span></a>
                 <span class="mobile-hide">|</span>
