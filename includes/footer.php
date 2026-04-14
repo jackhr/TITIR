@@ -1,6 +1,6 @@
 	<footer>
 		<div class="section-inner-wrap">
-			<a href="index.php" class="logo-link"><img class="logo" src="images/TITI-Logo-White.png" width="150" /></a>
+			<a href="index.php" class="logo-link"><img class="logo" src="images/TITI-Logo-White.png" width="150" alt="Titi Rent-a-Car Antigua logo" /></a>
 			<p>Falmouth Harbour<br>St Paul's, Antigua</p>
 			<p>Mon-Sat: 08:00 - 17:00 &nbsp; &bull; &nbsp; Sun: 08:00 - 13:00</p>
 			<p class="tel">+1 (268) 460-1452 &nbsp; &bull; &nbsp; VHF #68 &nbsp; &bull; &nbsp; <a href="mailto:titi@candw.ag">titi@candw.ag</a></p>

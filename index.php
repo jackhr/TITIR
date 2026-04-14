@@ -109,7 +109,7 @@
 					data-vehicletype="<?php echo $vehicle['type'] ?>"
 					data-vehiclecategory="<?php echo $vehicle['category'] ?>"
 					data-vehicle-slug="<?php echo $vehicle['slug']; ?>">
-					<img class="vehicle-image" src="images/vehicles/<?php echo (file_exists("images/vehicles/" . $vehicle['slug'] . ".jpg") ? $vehicle['slug'] : 'unavailable'); ?>.jpg" width="250" height="125" />
+					<img class="vehicle-image" src="images/vehicles/<?php echo (file_exists("images/vehicles/" . $vehicle['slug'] . ".jpg") ? $vehicle['slug'] : 'unavailable'); ?>.jpg" width="250" height="125" alt="<?php echo htmlspecialchars($vehicle['vehicle'], ENT_QUOTES, 'UTF-8'); ?>" />
 					<h4><?php echo $vehicle['vehicle']; ?></h4>
 
 					<?php if (isset($vehicle['category']) && strtoupper($vehicle['category']) === 'VIP') : ?>
@@ -130,9 +130,9 @@
 						</div>
 					<?php endif; ?>
 					<div class="vehicle-features">
-						<div><img src="images/icon/people.svg" width="25" height="25" /><br><?php echo $vehicle['people']; ?></div>
-						<div><img src="images/icon/car.svg" width="25" height="25" /><br><?php echo $vehicle['4wd'] ? '4WD' : '2WD'; ?></div>
-						<div><img src="images/icon/transmission.svg" width="25" height="25" /><br><?php echo $vehicle['manual'] ? 'Manual' : 'Auto'; ?></div>
+						<div><img src="images/icon/people.svg" width="25" height="25" alt="" /><br><?php echo $vehicle['people']; ?></div>
+						<div><img src="images/icon/car.svg" width="25" height="25" alt="" /><br><?php echo $vehicle['4wd'] ? '4WD' : '2WD'; ?></div>
+						<div><img src="images/icon/transmission.svg" width="25" height="25" alt="" /><br><?php echo $vehicle['manual'] ? 'Manual' : 'Auto'; ?></div>
 					</div>
 				</div>
 			<?php endforeach; ?>

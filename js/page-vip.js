@@ -42,7 +42,7 @@ function pageVIP() {
 
         // On successful validation, send data to mail script
         if (result.valid) {
-            $('<img src="images/loader.gif" id="form-loader" width="48" height="48" />').appendTo('#vip-form');
+            $('<img src="images/loader.gif" id="form-loader" width="48" height="48" alt="" />').appendTo('#vip-form');
             $('.submit.button', this).hide();
             $.ajax({
                 type: 'POST',

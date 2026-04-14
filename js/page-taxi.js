@@ -41,7 +41,7 @@ function pageTaxi() {
 
         // On successful validation
         if (result.valid) {
-            $('<img src="images/loader.gif" id="form-loader" width="48" height="48" />').appendTo('#taxi-form');
+            $('<img src="images/loader.gif" id="form-loader" width="48" height="48" alt="" />').appendTo('#taxi-form');
             $('.submit.button', this).hide();
             $.ajax({
                 type: 'POST',

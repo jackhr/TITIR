@@ -17,7 +17,7 @@
 <section class="rental-form-section vehicle-select background-solid current" data-section-index="1">
     <div class="section-inner-wrap">
         <hgroup class="form-section-header">
-            <h2>1. Select Vehicle <img src="images/icon/dropdown.svg" width="24"></h2>
+            <h2>1. Select Vehicle <img src="images/icon/dropdown.svg" width="24" alt=""></h2>
             <h3 id="preview-vehicle"></h3>
         </hgroup>
         <div class="rental-form-section-content">
@@ -107,7 +107,7 @@
                         data-insurance="<?php echo $vehicle['insurance'] ?>"
                         data-is-vip="<?php echo (isset($vehicle['category']) && strtoupper($vehicle['category']) === 'VIP') ? '1' : '0'; ?>">
 
-                        <img class="vehicle-image" src="images/vehicles/<?php echo (file_exists("images/vehicles/" . $vehicle['slug'] . ".jpg") ? $vehicle['slug'] : 'unavailable'); ?>.jpg" width="250" height="125" />
+                        <img class="vehicle-image" src="images/vehicles/<?php echo (file_exists("images/vehicles/" . $vehicle['slug'] . ".jpg") ? $vehicle['slug'] : 'unavailable'); ?>.jpg" width="250" height="125" alt="<?php echo htmlspecialchars($vehicle['vehicle'], ENT_QUOTES, 'UTF-8'); ?>" />
                         <h4><?php echo $vehicle['vehicle']; ?></h4>
 
                         <?php if ($vehicle['category'] === 'VIP') : ?>
@@ -127,9 +127,9 @@
                         <?php endif; ?>
 
                         <div class="vehicle-features">
-                            <div><img src="images/icon/people.svg" width="25" height="25" /><br><?php echo $vehicle['people']; ?></div>
-                            <div><img src="images/icon/car.svg" width="25" height="25" /><br><?php echo $vehicle['4wd'] ? '4WD' : '2WD'; ?></div>
-                            <div><img src="images/icon/transmission.svg" width="25" height="25" /><br><?php echo $vehicle['manual'] ? 'Manual' : 'Auto'; ?></div>
+                            <div><img src="images/icon/people.svg" width="25" height="25" alt="" /><br><?php echo $vehicle['people']; ?></div>
+                            <div><img src="images/icon/car.svg" width="25" height="25" alt="" /><br><?php echo $vehicle['4wd'] ? '4WD' : '2WD'; ?></div>
+                            <div><img src="images/icon/transmission.svg" width="25" height="25" alt="" /><br><?php echo $vehicle['manual'] ? 'Manual' : 'Auto'; ?></div>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -141,7 +141,7 @@
 <section class="rental-form-section details background-solid" data-section-index="2">
     <div class="section-inner-wrap">
         <hgroup class="form-section-header">
-            <h2>2. Enter Details <img src="images/icon/dropdown.svg" width="24"></h2>
+            <h2>2. Enter Details <img src="images/icon/dropdown.svg" width="24" alt=""></h2>
             <h3 id="preview-details"></h3>
         </hgroup>
         <div class="rental-form-section-content">
@@ -186,7 +186,7 @@
 <section class="rental-form-section add-ons background-solid" data-section-index="3">
     <div class="section-inner-wrap">
         <hgroup class="form-section-header">
-            <h2>3. Choose Add-Ons <img src="images/icon/dropdown.svg" width="24"></h2>
+            <h2>3. Choose Add-Ons <img src="images/icon/dropdown.svg" width="24" alt=""></h2>
             <h3 id="preview-addons"></h3>
         </hgroup>
         <div class="rental-form-section-content">
@@ -224,13 +224,13 @@
 <section class="rental-form-section submit background-solid" data-section-index="4">
     <div class="section-inner-wrap">
         <hgroup class="form-section-header">
-            <h2>4. Submit Request <img src="images/icon/dropdown.svg" width="24"></h2>
+            <h2>4. Submit Request <img src="images/icon/dropdown.svg" width="24" alt=""></h2>
             <!-- <h3>$<span id="rental-form-overview-total">400</span>.00 Total</h3> -->
             <h3></h3>
         </hgroup>
         <div class="rental-form-section-content">
             <br />
-            <img id="rental-form-overview-image" src="images/vehicles/kia_picanto.jpg" width="300" height="" />
+            <img id="rental-form-overview-image" src="images/vehicles/kia_picanto.jpg" width="300" height="" alt="Selected rental vehicle preview" />
             <div class="rental-overview-content vip" <?php echo $is_vip ? "" : 'style="display: none;"'; ?>>
                 <h3><span id="rental-form-overview-vehicle">Vehicle Name</span></h3>
                 <h4 id="rental-form-overview-childseat">With a Child Seat: +$5 per Day</h4>

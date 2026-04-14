@@ -214,7 +214,7 @@ function pageRentalForm() {
     /* ========== RENTAL FORM SECTION - SUBMIT ========== */
     $('.rental-form-section.submit form').submit(function (e) {
 
-        $('<img src="images/icon/loader.svg" id="form-loader" width="48" height="48" />').insertAfter($('.submit.button', this));
+        $('<img src="images/icon/loader.svg" id="form-loader" width="48" height="48" alt="" />').insertAfter($('.submit.button', this));
         $('.submit.button', this).hide();
 
 
