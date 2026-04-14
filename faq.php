@@ -1,6 +1,112 @@
 <?php $page = 'faq'; ?>
 <?php $pageTitle = 'Info & FAQ | Titi Rent-a-Car Antigua'; ?>
 <?php $description = 'Get all your car rental questions answered in Antigua with Titi Rent-a-Car. Learn policies, rates, requirements, and tips for a smooth experience.'; ?>
+<?php $structuredData = array(
+    array(
+        '@type' => 'FAQPage',
+        '@id' => 'https://www.titirentacarantigua.com/faq.php#faqpage',
+        'url' => 'https://www.titirentacarantigua.com/faq.php',
+        'name' => $pageTitle,
+        'mainEntity' => array(
+            array(
+                '@type' => 'Question',
+                'name' => 'How old do I need to be to drive in Antigua?',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Drivers must be between the ages of 22 and 80 years old.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'Can I use my driving license?',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Even with an international driving license, drivers must purchase a local Antigua and Barbuda driver\'s permit for US$20 or EC$50. Titi Rent-a-Car can pre-purchase the permit for convenience, and it is valid for 3 months.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'Is there a charge for additional drivers?',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Additional drivers are allowed at no additional cost, but each driver must have a local driver\'s permit.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'What happens if I return the vehicle late?',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Late returns incur an additional charge of US$10 to US$20 per hour.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'How is driving in Antigua?',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Motorists drive on the left in Antigua and Barbuda. Main roads are generally maintained, but drivers should watch for potholes, poorly marked speed bumps, stray animals, and limited pavements for pedestrians.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'Gas Stations',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Gas stations across Antigua are typically full service, and attendants pump the fuel. Vehicles are rented with a full tank, and if returned without a full tank, the refill cost is tripled plus a US$30 fee.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'Insurance',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Vehicles include third-party insurance for authorized drivers. Drivers should also provide proof of comprehensive insurance or purchase collision damage waiver coverage from Titi Rent-a-Car.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'Optional Collision Damage Waiver (CDW)',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Optional CDW is available at varying daily rates depending on the vehicle and can reduce the deductible amount. Damage to rims, tyres, interiors, windshields, electronic keys, and key fobs is excluded.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'Tyre damage',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Tyre and rim damage is not covered by CDW. Flat tyres can be repaired locally for a small fee, or Titi Rent-a-Car can fix a flat tyre for US$35.00.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'Child Seats',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'Baby, toddler, and booster seats are available for US$5.00 per day.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'Cleaning Fee',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'A cleaning fee of US$100.00 may be charged if a vehicle is returned with an excessively dirty, stained, sandy, or wet interior.',
+                ),
+            ),
+            array(
+                '@type' => 'Question',
+                'name' => 'Security Deposit',
+                'acceptedAnswer' => array(
+                    '@type' => 'Answer',
+                    'text' => 'A blank signed credit card charge slip is required during the rental period to cover incidental damages up to the deductible or excess limit on CDW coverage.',
+                ),
+            ),
+        ),
+    ),
+); ?>
 <?php include_once 'includes/header.php'; ?>
 
 <section class="masthead background-img">

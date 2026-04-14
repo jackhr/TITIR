@@ -1,6 +1,23 @@
 <?php $page = 'rentalform'; ?>
 <?php $pageTitle = 'Book Now | Titi Rent-a-Car Antigua'; ?>
 <?php $description = 'Book your Antigua rental car with Titi Rent-a-Car by selecting your vehicle, trip dates, and rental details through our online request form.'; ?>
+<?php $structuredData = array(
+    array(
+        '@type' => 'Service',
+        '@id' => 'https://www.titirentacarantigua.com/rental-form.php#booking-service',
+        'name' => 'Online Car Rental Booking Request',
+        'serviceType' => 'Car rental booking',
+        'url' => 'https://www.titirentacarantigua.com/rental-form.php',
+        'description' => $description,
+        'provider' => array(
+            '@id' => 'https://www.titirentacarantigua.com/#organization',
+        ),
+        'areaServed' => array(
+            '@type' => 'Place',
+            'name' => 'Antigua and Barbuda',
+        ),
+    ),
+); ?>
 <?php include_once 'includes/header.php'; ?>
 
 <section class="masthead background-img">

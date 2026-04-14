@@ -1,6 +1,23 @@
 <?php $page = 'rentals'; ?>
 <?php $pageTitle = 'Titi Rent-a-Car Antigua'; ?>
 <?php $description = 'Discover Titi Rent-a-Car in Antigua for top-quality rental cars at competitive prices. Book online easily and enjoy the best vehicle options for your trip.'; ?>
+<?php $structuredData = array(
+	array(
+		'@type' => 'Service',
+		'@id' => 'https://www.titirentacarantigua.com/#car-rental-service',
+		'name' => 'Car Rental in Antigua',
+		'serviceType' => 'Car rental',
+		'provider' => array(
+			'@id' => 'https://www.titirentacarantigua.com/#organization',
+		),
+		'areaServed' => array(
+			'@type' => 'Place',
+			'name' => 'Antigua and Barbuda',
+		),
+		'url' => 'https://www.titirentacarantigua.com/',
+		'description' => $description,
+	),
+); ?>
 <?php include_once 'includes/header.php'; ?>
 
 <section class="masthead background-img">

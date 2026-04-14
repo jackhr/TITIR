@@ -1,6 +1,21 @@
 <?php $page = 'information'; ?>
 <?php $pageTitle = 'General Information | Titi Rent-a-Car Antigua'; ?>
 <?php $description = 'Read general car rental information for Antigua with Titi Rent-a-Car, including driving rules, insurance details, child seats, gas policies, and security deposit guidance.'; ?>
+<?php $structuredData = array(
+    array(
+        '@type' => 'Article',
+        '@id' => 'https://www.titirentacarantigua.com/general-information.php#article',
+        'headline' => $pageTitle,
+        'description' => $description,
+        'url' => 'https://www.titirentacarantigua.com/general-information.php',
+        'author' => array(
+            '@id' => 'https://www.titirentacarantigua.com/#organization',
+        ),
+        'publisher' => array(
+            '@id' => 'https://www.titirentacarantigua.com/#organization',
+        ),
+    ),
+); ?>
 <?php include_once 'includes/header.php'; ?>
 
 <section class="masthead background-img">
