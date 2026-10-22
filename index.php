@@ -121,8 +121,9 @@
 
 			?>
 			<?php foreach ($rows as $vehicle) : ?>
-				<div
+				<a
 					class="vehicle-select-car vehicletype-<?php echo $vehicle['type']; ?>"
+					href="rental-form.php?v=<?php echo urlencode($vehicle['slug']); ?>"
 					data-vehicletype="<?php echo $vehicle['type'] ?>"
 					data-vehiclecategory="<?php echo $vehicle['category'] ?>"
 					data-vehicle-slug="<?php echo $vehicle['slug']; ?>">
@@ -151,7 +152,7 @@
 						<div><img src="images/icon/car.svg" width="25" height="25" alt="" /><br><?php echo $vehicle['4wd'] ? '4WD' : '2WD'; ?></div>
 						<div><img src="images/icon/transmission.svg" width="25" height="25" alt="" /><br><?php echo $vehicle['manual'] ? 'Manual' : 'Auto'; ?></div>
 					</div>
-				</div>
+				</a>
 			<?php endforeach; ?>
 		</div>
 	</div>

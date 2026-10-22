@@ -43,7 +43,7 @@ $data['quote'] = $_POST['quote'] ?? '0';
 if ($errors == '') {
     // Client email
     $clientBody = buildClientEmailBody($data);
-    sendHtmlEmail($data['email'], "Your Rental Request Confirmation – Titi Rent A Car", $clientBody, "bookings@titirentacarantigua.com");
+    sendHtmlEmail($data['email'], "Your Rental Request Confirmation – Titi Rent A Car", $clientBody, "titirentacarantigua@gmail.com, titirentals268@gmail.com, jrainey@tropicalstudios.com");
 
     // Admin email
     $adminBody = buildAdminEmailBody($data);

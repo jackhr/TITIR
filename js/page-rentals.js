@@ -1,5 +1,23 @@
 function pageRentals() {
 
+    function buildRentalFormURL(vehicleSlug) {
+        var rentalFormURL = 'rental-form.php?v=' + encodeURIComponent(vehicleSlug);
+
+        if (itinerarySet) {
+            rentalFormURL += '&itinS=' + encodeURIComponent($('#rental-form-pickup').val());
+            rentalFormURL += '&itinE=' + encodeURIComponent($('#rental-form-dropoff').val());
+        }
+
+        return rentalFormURL;
+    }
+
+    function updateVehicleLinks() {
+        $('.vehicle-select-car').each(function () {
+            var vehicleSlug = $(this).attr('data-vehicle-slug');
+            $(this).attr('href', buildRentalFormURL(vehicleSlug));
+        });
+    }
+
     $('#rental-form-pickup').datetimepicker({
         timepicker: false,
         scrollMonth: false,
@@ -46,26 +64,18 @@ function pageRentals() {
             itinerarySet = true;
             var pickup = new Date($('#rental-form-pickup').val());
             var dropoff = new Date($('#rental-form-dropoff').val());
-            var rentalLength = new Date(dropoff - pickup) / 86400000;
+            var rentalLength = Math.round((dropoff - pickup) / 86400000);
             $('.vehicle-select-car .vehicle-price .price').each(function () { $(this).html($(this).text() * rentalLength); });
             $('.vehicle-select-car .vehicle-price .days').each(function () { $(this).html(rentalLength + ' Day' + (rentalLength > 1 ? 's' : '')); });
+            updateVehicleLinks();
             scrollTo($('section.vehicle-select'), 1500);
         } else {
             itinerarySet = false;
+            updateVehicleLinks();
         }
 
     });
 
-    /* ========== HOMEPAGE - SELECT VEHICLE ========== */
-    $('.vehicle-select-car').on('click', function (e) {
-        e.preventDefault();
-        var rentalFormURL = 'rental-form.php?';
-        if (itinerarySet) {
-            rentalFormURL += 'itinS=' + $('#rental-form-pickup').val();
-            rentalFormURL += '&itinE=' + $('#rental-form-dropoff').val() + '&';
-        }
-        rentalFormURL += 'v=' + $(this).attr('data-vehicle-slug');
-        window.location.href = rentalFormURL;
-    });
+    updateVehicleLinks();
 
 }

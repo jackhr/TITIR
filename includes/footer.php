@@ -3,7 +3,7 @@
 			<a href="index.php" class="logo-link"><img class="logo" src="images/TITI-Logo-White.png" width="150" alt="Titi Rent-a-Car Antigua logo" /></a>
 			<p>Falmouth Harbour<br>St Paul's, Antigua</p>
 			<p>Mon-Sat: 08:00 - 17:00 &nbsp; &bull; &nbsp; Sun: 08:00 - 13:00</p>
-			<p class="tel">+1 (268) 460-1452 &nbsp; &bull; &nbsp; VHF #68 &nbsp; &bull; &nbsp; <a href="mailto:titi@candw.ag">titi@candw.ag</a></p>
+			<p class="tel">+1 (268) 460-1452 &nbsp; &bull; &nbsp; VHF #68 &nbsp; &bull; &nbsp; <a href="mailto:titirentacarantigua@gmail.com,titirentals268@gmail.com,jrainey@tropicalstudios.com">titirentacarantigua@gmail.com</a></p>
 			<nav>
 				<a class="<?php if ($page == 'rentals') echo 'current' ?>" href="index.php"><span>Rentals</span></a> | <a class="<?php if ($page == 'faq') echo 'current' ?>" href="faq.php"><span>Info & FAQ</span></a> | <a href="https://www.titivacationhomes.com/"><span>Vacation Homes</span></a> | <a class="<?php if ($page == 'contact') echo 'current' ?>" href="contact.php"><span>Contact</span></a>
 			</nav>
@@ -17,7 +17,7 @@
 	<script src="js/datetimepicker/jquery.datetimepicker.js" type="text/javascript"></script>
 	<script src="js/validity/jquery.validity.min.js" type="text/javascript"></script>
 	<?php if ($page == 'rentals') : ?><script src="js/page-rentals.js" type="text/javascript"></script><?php endif; ?>
-	<?php if ($page == 'rentalform') : ?><script src="js/page-rentalform.js?v=2" type="text/javascript"></script><?php endif; ?>
+	<?php if ($page == 'rentalform') : ?><script src="js/page-rentalform.js?v=5" type="text/javascript"></script><?php endif; ?>
 	<script>
 		/* ========== VARIABLES / FUNCTIONS ========== */
 		function scrollTo(element, speed) {

@@ -23,6 +23,13 @@ function pageRentalForm() {
         }
     });
 
+    // Low season: Jun 1 - Jul 14 and Aug 16 - Oct 31 (keep in sync with rental-form.php)
+    function isLowSeason(date) {
+        var year = date.getFullYear();
+        return (new Date(year, 5, 1) <= date && date <= new Date(year, 6, 14))
+            || (new Date(year, 7, 16) <= date && date <= new Date(year, 9, 31));
+    }
+
     var vehicleSelected, vehicleCost, pickup, dropoff, duration;
     $('.rental-form-section hgroup').on('click', function () {
         var thisSection = $(this).closest('.rental-form-section');
@@ -151,7 +158,7 @@ function pageRentalForm() {
         if (result.valid) {
             pickup = new Date($('#rental-form-pickup').val());
             dropoff = new Date($('#rental-form-dropoff').val());
-            duration = (dropoff - pickup) / (1000 * 60 * 60 * 24);
+            duration = Math.round((dropoff - pickup) / (1000 * 60 * 60 * 24));
             $('#preview-details').html('... From ' + $('#rental-form-pickup').val() + ' for ' + duration + ' day' + (duration > 1 ? 's ' : ' ') + 'until ' + $('#rental-form-dropoff').val() + ' ...');
             // Change 'Your Name:' text
             $('.rental-form-section.current').removeClass('current').addClass('complete');
@@ -188,26 +195,54 @@ function pageRentalForm() {
         // Fill in Quote
         var vehicleSlug = $('.vehicle-select-car.selected').data('vehicleslug');
         var vehicleName = $('.vehicle-select-car.selected').data('vehiclename');
-        var vehiclePrice = duration > 1 ? $('.vehicle-select-car.selected').data('vehiclepricetwoday') : $('.vehicle-select-car.selected').data('vehiclepriceday');
         var insurance = $('input[name="insurance"]:checked').data('insuranceprice');
         var childSeat = $('#rental-form-childseat').is(':checked') ? 1 : 0;
         var gps = $('#rental-form-gps').is(':checked') ? 1 : 0;
-        var dayPrice = vehiclePrice + childSeat * 5 + insurance + gps * 5;
+        var addOnsPrice = childSeat * 5 + insurance + gps * 5;
         var pickupDate = monthName[pickup.getMonth()] + ' ' + pickup.getDate() + ', ' + pickup.getFullYear();
 
+        // Rentals of 2+ days are charged per day at that day's seasonal rate
+        var lowDays = 0;
+        var highDays = 0;
+        var vehiclePriceText, dayPriceText, vehicleTotal;
+        if (duration > 1) {
+            var lowPrice = $('.vehicle-select-car.selected').data('vehiclepricetwodaylow');
+            var highPrice = $('.vehicle-select-car.selected').data('vehiclepricetwodayhigh');
+            for (var i = 0; i < duration; i++) {
+                var day = new Date(pickup.getFullYear(), pickup.getMonth(), pickup.getDate() + i);
+                if (isLowSeason(day)) lowDays++;
+                else highDays++;
+            }
+            vehicleTotal = lowDays * lowPrice + highDays * highPrice;
+            if (lowDays && highDays) {
+                vehiclePriceText = '$' + lowPrice + ' per Day (' + lowDays + ' low season) + $' + highPrice + ' per Day (' + highDays + ' high season)';
+                dayPriceText = (lowPrice + addOnsPrice) + ' / $' + (highPrice + addOnsPrice);
+            } else {
+                var seasonPrice = lowDays ? lowPrice : highPrice;
+                vehiclePriceText = '$' + seasonPrice + ' per Day';
+                dayPriceText = seasonPrice + addOnsPrice;
+            }
+        } else {
+            var dayRate = $('.vehicle-select-car.selected').data('vehiclepriceday');
+            vehicleTotal = dayRate * duration;
+            vehiclePriceText = '$' + dayRate + ' per Day';
+            dayPriceText = dayRate + addOnsPrice;
+        }
+        var total = vehicleTotal + addOnsPrice * duration;
+
         $('#rental-form-overview-image').attr('src', 'images/vehicles/' + vehicleSlug + '.jpg');
-        $('#rental-form-overview-vehicle').text(vehicleName);
-        $('#rental-form-overview-vehicleprice').text('$' + vehiclePrice + ' per Day');
+        $('.rental-form-overview-vehicle').text(vehicleName);
+        $('#rental-form-overview-vehicleprice').text(vehiclePriceText);
         if (insurance) $('#rental-form-overview-insurance').text('With Insurance: +$' + insurance + ' per Day');
         else $('#rental-form-overview-insurance').text('With No Insurance');
-        if (childSeat) $('#rental-form-overview-childseat').show();
-        else $('#rental-form-overview-childseat').hide();
+        if (childSeat) $('.rental-form-overview-childseat').show();
+        else $('.rental-form-overview-childseat').hide();
         if (gps) $('#rental-form-overview-gps').show();
         else $('#rental-form-overview-gps').hide();
-        $('#rental-form-overview-dayprice').text(dayPrice);
-        $('#rental-form-overview-daycount').text(duration + (duration > 1 ? ' Days' : ' Day') + ' from ' + pickupDate);
-        $('#rental-form-overview-total').text(dayPrice * duration);
-        $('#rental-form-quote-total').val(dayPrice * duration);
+        $('#rental-form-overview-dayprice').text(dayPriceText);
+        $('.rental-form-overview-daycount').text(duration + (duration > 1 ? ' Days' : ' Day') + ' from ' + pickupDate);
+        $('#rental-form-overview-total').text(total);
+        $('#rental-form-quote-total').val(total);
 
     });
 

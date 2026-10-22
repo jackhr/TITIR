@@ -104,10 +104,11 @@
                 }
                 $pickupDate = $_GET['itinS'] ? new DateTime($_GET['itinS']) : new DateTime('tomorrow');
                 $dropoffDate = new DateTime($_GET['itinE']);
-                $lowSeason1Start = new DateTime('Jun 01');
-                $lowSeason1End = new DateTime('Jul 14');
-                $lowSeason2Start = new DateTime('Aug 16');
-                $lowSeason2End = new DateTime('Oct 31');
+                $pickupYear = $pickupDate->format('Y');
+                $lowSeason1Start = new DateTime($pickupYear . '-06-01');
+                $lowSeason1End = new DateTime($pickupYear . '-07-14');
+                $lowSeason2Start = new DateTime($pickupYear . '-08-16');
+                $lowSeason2End = new DateTime($pickupYear . '-10-31');
                 if ($lowSeason1Start <= $pickupDate && $pickupDate <= $lowSeason1End) $lowSeason = TRUE;
                 else if ($lowSeason2Start <= $pickupDate && $pickupDate <= $lowSeason2End) $lowSeason = TRUE;
                 else $lowSeason = FALSE;
@@ -121,6 +122,8 @@
                         data-vehiclepriceday="<?php echo $vehicle['price_day'] ?>"
                         data-vehiclepricetwoday="<?php echo $lowSeason ? $vehicle['price_twoday_low'] : $vehicle['price_twoday_high']; ?>"
                         data-vehiclepriceweek="<?php echo $lowSeason ? $vehicle['price_week_low'] : $vehicle['price_week_high']; ?>"
+                        data-vehiclepricetwodaylow="<?php echo $vehicle['price_twoday_low'] ?>"
+                        data-vehiclepricetwodayhigh="<?php echo $vehicle['price_twoday_high'] ?>"
                         data-insurance="<?php echo $vehicle['insurance'] ?>"
                         data-is-vip="<?php echo (isset($vehicle['category']) && strtoupper($vehicle['category']) === 'VIP') ? '1' : '0'; ?>">
 
@@ -249,19 +252,19 @@
             <br />
             <img id="rental-form-overview-image" src="images/vehicles/kia_picanto.jpg" width="300" height="" alt="Selected rental vehicle preview" />
             <div class="rental-overview-content vip" <?php echo $is_vip ? "" : 'style="display: none;"'; ?>>
-                <h3><span id="rental-form-overview-vehicle">Vehicle Name</span></h3>
-                <h4 id="rental-form-overview-childseat">With a Child Seat: +$5 per Day</h4>
-                <h4>For <span id="rental-form-overview-daycount">5 Days</span></h4>
+                <h3><span class="rental-form-overview-vehicle">Vehicle Name</span></h3>
+                <h4 class="rental-form-overview-childseat">With a Child Seat: +$5 per Day</h4>
+                <h4>For <span class="rental-form-overview-daycount">5 Days</span></h4>
                 <h5>=</h5>
                 <h2>Price on Request</h2>
             </div>
             <div class="rental-overview-content non-vip" <?php echo $is_vip ? 'style="display: none;"' : ""; ?>>
-                <h3><span id="rental-form-overview-vehicle">Vehicle Name</span>: <span id="rental-form-overview-vehicleprice">$50 per Day</span></h3>
+                <h3><span class="rental-form-overview-vehicle">Vehicle Name</span>: <span id="rental-form-overview-vehicleprice">$50 per Day</span></h3>
                 <h4 id="rental-form-overview-insurance">With No Insurance</h4>
-                <h4 id="rental-form-overview-childseat">With a Child Seat: +$5 per Day</h4>
+                <h4 class="rental-form-overview-childseat">With a Child Seat: +$5 per Day</h4>
                 <h5>=</h5>
                 <h3>$<span id="rental-form-overview-dayprice">60</span> per Day</h3>
-                <h4>For <span id="rental-form-overview-daycount">5 Days</span></h4>
+                <h4>For <span class="rental-form-overview-daycount">5 Days</span></h4>
                 <h5>=</h5>
                 <h2>$<span id="rental-form-overview-total">400</span> Total</h2>
             </div>
