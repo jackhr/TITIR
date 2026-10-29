@@ -152,6 +152,8 @@ $jsonLd = array(
                 <span class="mobile-hide">|</span>
                 <a target="_blank" href="https://titivacationhomes.com"><span>Vacation Homes<span></a>
                 <span class="mobile-hide">|</span>
+                <a target="_blank" href="https://titivacationhomes.com/tito.php"><span>TITO 2 Charters<span></a>
+                <span class="mobile-hide">|</span>
                 <a class="<?php if ($page == 'contact') echo 'current' ?>" href="contact.php"><span>Contact<span></a>
                 <span class="mobile-hide">|</span>
                 <a class="<?php if ($page == 'faq') echo 'current' ?>" href="faq.php"><span>Info & FAQ</span></a>
