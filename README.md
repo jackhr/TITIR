@@ -137,7 +137,7 @@ A direct push to `main` is never deployed. Log: `storage/logs/deploy.log`. Deplo
      insurance classes, low seasons, add-ons, requests, the forms' rate limit), each filled with what the old
      site had written into its code.
    - `php app/bin/import-vehicle-photos.php` copies the old site's vehicle photos (from git history, commit
-     `4e55114`) into `public/uploads/vehicles/` (`700/` for the site, at most 700 px wide; `original/`) and sets
+     `437f9a0`) into `public/uploads/vehicles/` (`700/` for the site, at most 700 px wide; `original/`) and sets
      each vehicle's photo. Or give the old site's folder:
      `php app/bin/import-vehicle-photos.php ~/public_html/_domains/titirentacarantigua.com`. `--dry-run` shows
      what it would do.

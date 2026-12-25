@@ -33,7 +33,7 @@ require dirname(__DIR__) . '/bootstrap.php';
 
 use Core\Db;
 
-const OLD_SITE_COMMIT = '4e55114';   // fix/seasonal-pricing-and-emails: what the old live site ran
+const OLD_SITE_COMMIT = '437f9a0';   // fix/seasonal-pricing-and-emails: what the old live site ran
 const PHOTO_WIDTH = 700;
 
 $args = array_slice($argv, 1);
