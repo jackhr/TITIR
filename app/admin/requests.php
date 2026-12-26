@@ -76,7 +76,8 @@ function admin_request_status(Request $request, array $params): Response
         return admin_back('/admin/requests', 'That request no longer exists.', 'error');
     }
     if ($before !== $status) {
-        Db::exec('UPDATE rental_requests SET status = ?, status_changed_at = NOW() WHERE id = ?', [$status, $id]);
+        // PHP's clock, as created_at: MySQL's NOW() can be on another time zone.
+        Db::exec('UPDATE rental_requests SET status = ?, status_changed_at = ? WHERE id = ?', [$status, date('Y-m-d H:i:s'), $id]);
         Audit::log('request_status_changed', 'rental_request', $id, ['changes' => ['Status' => [REQUEST_STATUSES[$before] ?? $before, REQUEST_STATUSES[$status]]]]);
     }
     return admin_back('/admin/requests/' . $id, 'Marked as ' . strtolower(REQUEST_STATUSES[$status]) . '.');
